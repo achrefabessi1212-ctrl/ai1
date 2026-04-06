@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Dashboard</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Linking CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <!-- Background Animated Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="logo">
+                <h2>Dashboard<span class="dot">.</span></h2>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" data-target="routine-section">
+                    <span class="icon">🌅</span> Routine
+                </li>
+                <li class="nav-item" data-target="ideas-section">
+                    <span class="icon">💡</span> Ideas
+                </li>
+                <li class="nav-item" data-target="gym-section">
+                    <span class="icon">💪</span> Gym
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            
+            <!-- Routine Section -->
+            <section id="routine-section" class="section glass-panel active">
+                <header class="section-header">
+                    <h1>Daily Routine</h1>
+                    <p>Track your daily habits and tasks.</p>
+                </header>
+                <div class="input-group">
+                    <input type="text" id="routine-input" placeholder="Add a new routine item...">
+                    <button class="btn-primary" id="add-routine-btn">Add</button>
+                </div>
+                <ul id="routine-list" class="item-list">
+                    <!-- Routine items will be injected here via JS -->
+                </ul>
+            </section>
+
+            <!-- Ideas Section -->
+            <section id="ideas-section" class="section glass-panel">
+                <header class="section-header">
+                    <h1>My Ideas</h1>
+                    <p>Capture your thoughts and inspiration.</p>
+                </header>
+                <div class="input-group idea-input-group">
+                    <input type="text" id="idea-title" placeholder="Idea Title...">
+                    <textarea id="idea-desc" placeholder="Describe your idea..."></textarea>
+                    <button class="btn-primary" id="add-idea-btn">Save Idea</button>
+                </div>
+                <div id="ideas-grid" class="cards-grid">
+                    <!-- Idea cards will be injected here via JS -->
+                </div>
+            </section>
+
+            <!-- Gym Section -->
+            <section id="gym-section" class="section glass-panel">
+                <header class="section-header">
+                    <h1>Gym Exercises</h1>
+                    <p>Log your workouts and progress.</p>
+                </header>
+                <div class="input-group gym-input-group">
+                    <input type="text" id="gym-exercise" placeholder="Exercise Name">
+                    <input type="number" id="gym-sets" placeholder="Sets">
+                    <input type="number" id="gym-reps" placeholder="Reps">
+                    <input type="text" id="gym-weight" placeholder="Weight (e.g. 50kg)">
+                    <button class="btn-primary" id="add-gym-btn">Log</button>
+                </div>
+                <div class="table-container">
+                    <table class="gym-table">
+                        <thead>
+                            <tr>
+                                <th>Exercise</th>
+                                <th>Sets</th>
+                                <th>Reps</th>
+                                <th>Weight</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gym-list">
+                            <!-- Gym items will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Linking JS -->
+    <script src="app.js"></script>
+</body>
+</html>
